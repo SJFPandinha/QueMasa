@@ -491,7 +491,7 @@
     // si el cliente se va a otra pestaña, lo invita a volver.
     var tituloOriginal = document.title;
     document.addEventListener('visibilitychange', function () {
-        document.title = document.hidden ? '🍕 ¡Volvé, tu pizza te espera!' : tituloOriginal;
+        document.title = document.hidden ? '¡Volvé, tu pizza te espera!' : tituloOriginal;
     });
 
     /* ---------- Estadísticas de visitas (Vercel Web Analytics, sin cookies) ---------- */

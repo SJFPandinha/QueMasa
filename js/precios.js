@@ -223,15 +223,15 @@
             });
             if (faltan.length) { f[faltan[0]].focus(); return; }
             var lineas = [
-                '¡Hola, Qué Masa! 👋 Quiero información para vender sus productos en mi negocio.',
+                '¡Hola, Qué Masa! Quiero información para vender sus productos en mi negocio.',
                 '',
-                '👤 *Nombre:* ' + f.nombre.value.trim(),
-                '🏪 *Negocio:* ' + f.negocio.value.trim(),
-                '🏷️ *Rubro:* ' + f.rubro.value
+                '*Nombre:* ' + f.nombre.value.trim(),
+                '*Negocio:* ' + f.negocio.value.trim(),
+                '*Rubro:* ' + f.rubro.value
             ];
-            if (f.zona.value.trim()) lineas.push('📍 *Zona:* ' + f.zona.value.trim());
-            lineas.push('📦 *Cantidad por semana:* ' + f.cantidad.value);
-            if (f.consulta.value.trim()) lineas.push('📝 *Consulta:* ' + f.consulta.value.trim());
+            if (f.zona.value.trim()) lineas.push('*Zona:* ' + f.zona.value.trim());
+            lineas.push('*Cantidad por semana:* ' + f.cantidad.value);
+            if (f.consulta.value.trim()) lineas.push('*Consulta:* ' + f.consulta.value.trim());
             lineas.push('', '¡Gracias!');
             var mensaje = lineas.join('\n');
             var url = QM.enlaceWhatsApp ? QM.enlaceWhatsApp(mensaje) : 'https://wa.me/5493816120182?text=' + encodeURIComponent(mensaje);

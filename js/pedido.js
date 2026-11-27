@@ -19,7 +19,6 @@
 
     var CLAVE = 'qm-pedido-v1';
     var EN_MENU = !!document.getElementById('vitrina');
-    var EMOJI_CATEGORIA = { pizzas: '🍕', pizzetas: '🍕', focaccias: '🥖' };
 
     /* ---------- Guardado en el navegador (si no se puede, funciona igual) ---------- */
     function cargar() {
@@ -450,13 +449,13 @@
     /* ---------- Mensaje de WhatsApp ---------- */
     function armarMensaje() {
         var calculo = calcular();
-        var r = ['¡Hola, Qué Masa! 👋 Quiero hacer este pedido:', ''];
+        var r = ['¡Hola, Qué Masa! Quiero hacer este pedido:', ''];
 
         // Agrupado por categoría, en el orden del menú
         CATEGORIAS.forEach(function (cat) {
             var lineas = calculo.lineas.filter(function (l) { return categoriaItem(l.item) === cat.id; });
             if (!lineas.length) return;
-            r.push((EMOJI_CATEGORIA[cat.id] || '•') + ' *' + cat.nombre.toUpperCase() + '*');
+            r.push('*' + cat.nombre.toUpperCase() + '*');
             lineas.forEach(function (l) {
                 var texto = '• ' + l.item.cantidad + ' × ' + nombreItem(l.item);
                 if (l.subtotal !== null) texto += ' — ' + plata(l.subtotal);
@@ -466,27 +465,27 @@
             r.push('');
         });
 
-        r.push('🧾 *Total: ' + calculo.unidades + (calculo.unidades === 1 ? ' unidad*' : ' unidades*'));
-        if (!calculo.faltanPrecios) r.push('💲 *Total estimado: ' + plata(calculo.total) + '*');
-        else if (calculo.total > 0) r.push('💲 Total parcial: ' + plata(calculo.total) + ' (+ variedades a confirmar)');
-        else r.push('💲 Precio: a confirmar');
+        r.push('*Total: ' + calculo.unidades + (calculo.unidades === 1 ? ' unidad*' : ' unidades*'));
+        if (!calculo.faltanPrecios) r.push('*Total estimado: ' + plata(calculo.total) + '*');
+        else if (calculo.total > 0) r.push('Total parcial: ' + plata(calculo.total) + ' (+ variedades a confirmar)');
+        else r.push('Precio: a confirmar');
         r.push('');
 
         var d = pedido.datos;
-        r.push('👤 *Nombre:* ' + d.nombre);
+        r.push('*Nombre:* ' + d.nombre);
         if (d.entrega === 'envio') {
-            r.push('🛵 *Entrega:* Envío a domicilio');
-            r.push('📍 *Dirección:* ' + d.direccion);
+            r.push('*Entrega:* Envío a domicilio');
+            r.push('*Dirección:* ' + d.direccion);
         } else {
-            r.push('🏠 *Entrega:* Retiro en el local' + (NEG.direccion ? ' (' + NEG.direccion + ')' : ''));
+            r.push('*Entrega:* Retiro en el local' + (NEG.direccion ? ' (' + NEG.direccion + ')' : ''));
         }
         var dia = campos.dia.value;
         var cuando = dia === 'ya' ? 'Lo antes posible'
             : dia === 'coordinar' ? 'A coordinar'
             : campos.dia.options[campos.dia.selectedIndex].text + (campos.hora.value ? ', ' + campos.hora.value + ' h' : '');
-        r.push('🕒 *Para:* ' + cuando);
-        r.push('💳 *Pago:* ' + (d.pago || 'A coordinar'));
-        if (d.aclaraciones && d.aclaraciones.trim()) r.push('📝 *Aclaraciones:* ' + d.aclaraciones.trim());
+        r.push('*Para:* ' + cuando);
+        r.push('*Pago:* ' + (d.pago || 'A coordinar'));
+        if (d.aclaraciones && d.aclaraciones.trim()) r.push('*Aclaraciones:* ' + d.aclaraciones.trim());
         r.push('');
         r.push('¡Gracias!');
         return r.join('\n');

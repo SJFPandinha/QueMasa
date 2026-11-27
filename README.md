@@ -21,8 +21,8 @@ o se puede publicar en cualquier hosting estático (por ejemplo, GitHub Pages).
 ```
 css/style.css        Estilos (los colores de marca están en :root, al principio)
 css/iconos.css       Íconos (Font Awesome reducido, con las fuentes en assets/fonts/)
-js/negocio-datos.js  ⭐ Datos del negocio: horarios, horneado, pagos, envíos, promos, opiniones, Instagram
-js/menu-datos.js     ⭐ Datos del menú: variedades, ingredientes, fotos, precios y precios por cantidad
+js/negocio-datos.js  Datos del negocio: horarios, horneado, pagos, envíos, promos, opiniones, Instagram
+js/menu-datos.js     Datos del menú: variedades, ingredientes, fotos, precios y precios por cantidad
 js/main.js           Funciones comunes: menú, WhatsApp, horarios (abierto/cerrado), promos, animaciones, visor, ficha
 js/pedido.js         Armador de pedido (carrito) → un único mensaje de WhatsApp
 js/inicio.js         Inicio: guía de horneado, opiniones e Instagram
